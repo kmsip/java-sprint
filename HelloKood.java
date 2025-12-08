@@ -1,3 +1,4 @@
+package sprint;
 
 public class HelloKood {
     public void helloKood() {
