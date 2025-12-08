@@ -20,9 +20,9 @@ public class ListManipulator {
             newList.add("last");
             newList.set(0, "first");
 
-            return newList;
-
         }
+
+        return newList;
 
     }
 
