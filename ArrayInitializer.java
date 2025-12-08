@@ -4,9 +4,10 @@ public class ArrayInitializer {
     public int[] fillArray(int max) {
 
         int[] array = new int[max];
+        array[0] = 1;
 
-        for (int i = 1; 1 < max; i++) {
-            System.out.println(array[i]);
+        for (int i = array[0]; i < max; i++) {
+            array[i] = i + 1;
         }
 
         return array;
