@@ -1,3 +1,4 @@
+package sprint;
 
 public class ArrayInitializer {
 
