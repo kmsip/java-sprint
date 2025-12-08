@@ -15,10 +15,13 @@ public class ListManipulator {
         }
         if (newList.size() > 0) {
             newList.remove(newList.size() - 1);
-            newList.set(newList.size() - 1, "The size of the list is " + newList.size());
 
-            newList.add("last");
-            newList.set(0, "first");
+            if (newList.size() > 0) {
+
+                newList.set(newList.size() - 1, "The size of the list is " + newList.size());
+                newList.add("last");
+                newList.set(0, "first");
+            }
 
         }
 
