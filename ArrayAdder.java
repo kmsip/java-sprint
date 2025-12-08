@@ -10,7 +10,7 @@ public class ArrayAdder {
         for (int i = 0; i < length1; i++) { // läheb läbi 1. array ja kopeerib inputi uude arraysse
             newArray[i] = arr1[i];
         }
-        for (int i = 0; i < length1; i++) { // läheb läbi 2. array ja kopeerib inputi uude arraysse
+        for (int i = 0; i < length2; i++) { // läheb läbi 2. array ja kopeerib inputi uude arraysse
             newArray[length1 + i] = arr2[i];
         }
 
