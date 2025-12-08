@@ -19,6 +19,9 @@ public class ArrayInitializer {
         } else {
             return new int[0];
         }
+        if (max < 0) {
+            return new int[0];
+        }
 
     }
 
