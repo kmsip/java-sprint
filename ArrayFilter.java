@@ -1,7 +1,6 @@
 package sprint;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class ArrayFilter {
     public static int[][] filterBySum(int[][] intArray, int int1) {
