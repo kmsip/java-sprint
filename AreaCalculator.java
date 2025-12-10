@@ -4,7 +4,7 @@ public class AreaCalculator {
     public static double calculateArea(double squareSide) {
 
         double squareArea = squareSide * squareSide;
-        return Math.round(squareArea * 100.0) / 100.0;
+        return Math.round(squareArea * 100.0) / 100.0; // ümardab 2 komakohani, .0 on OLULINE
     }
 
     public static double calculateArea(double rectangleLength, double rectangleHeight) {
