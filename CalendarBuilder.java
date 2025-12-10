@@ -16,7 +16,7 @@ public class CalendarBuilder {
         int startIndex = firstDay.getValue(); // muudab päeva numbriks 0-6
 
         StringBuilder sb = new StringBuilder();
-        sb.append(month + "");
+        sb.append(month + " ");
         sb.append(year + "\n");
         sb.append("Mon Tue Wed Thu Fri Sat Sun\n");
 
