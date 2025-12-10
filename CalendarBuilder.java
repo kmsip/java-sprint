@@ -13,7 +13,7 @@ public class CalendarBuilder {
         YearMonth ym = YearMonth.of(year, month);
         int daysInMonth = ym.lengthOfMonth();// mitu päeva on kuus?
         DayOfWeek firstDay = LocalDate.of(year, month, 1).getDayOfWeek(); // mis päevaga kuu algab?
-        int startIndex = firstDay.getValue(); // muudab päeva numbriks 0-6
+        int startIndex = firstDay.getValue() - 1; // muudab päeva numbriks 0-6
 
         StringBuilder sb = new StringBuilder();
         sb.append(month + " ");
@@ -33,7 +33,7 @@ public class CalendarBuilder {
                 sb.append(" " + day);
             }
 
-            boolean endOfWeek = (dayOfWeek == 7);
+            boolean endOfWeek = (dayOfWeek == 6);
             boolean endOfMonth = (day == daysInMonth);
 
             if (!endOfWeek && !endOfMonth) {
