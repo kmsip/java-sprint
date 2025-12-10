@@ -6,7 +6,9 @@ import java.time.Month;
 import java.time.YearMonth;
 
 public class CalendarBuilder {
-    public static String buildCalendar(Month month, int year) {
+    public static String buildCalendar(String month1, int year) {
+
+        Month month = Month.valueOf(month1.toUpperCase());
 
         YearMonth ym = YearMonth.of(year, month);
         int daysInMonth = ym.lengthOfMonth();// mitu päeva on kuus?
