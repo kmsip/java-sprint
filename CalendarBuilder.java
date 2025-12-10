@@ -40,7 +40,7 @@ public class CalendarBuilder {
                 sb.append(" ");
             }
 
-            dayOfWeek = (dayOfWeek + 1);
+            dayOfWeek = (dayOfWeek + 1) % 7;
             if (endOfWeek && !endOfMonth) {
                 sb.append("\n");
             }
