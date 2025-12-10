@@ -3,7 +3,7 @@ package sprint;
 import java.util.Arrays;
 
 public class AnagramChecker {
-    public static String areAnagrams(String input1, String input2) {
+    public static boolean areAnagrams(String input1, String input2) {
         String clean1 = input1.toLowerCase().replaceAll("[^a-z0-9]", "");
         String clean2 = input2.toLowerCase().replaceAll("[^a-z0-9]", "");
 
@@ -17,9 +17,9 @@ public class AnagramChecker {
         String sorted2 = new String(tempArray2);
 
         if (sorted1.equals(sorted2)) {
-            return "true";
+            return true;
         } else {
-            return "false";
+            return false;
         }
 
     }
