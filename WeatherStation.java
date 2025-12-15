@@ -25,6 +25,7 @@ public class WeatherStation {
 
         private final int id;
         private final String weatherKey;
+        private Float value;
 
         WeatherState(int id, String weatherKey) {
             this.id = id;
@@ -39,15 +40,13 @@ public class WeatherStation {
             return weatherKey;
         }
 
-        // leiab õige state'i ID järgi
-        private static final Map<Integer, WeatherState> BY_ID = Arrays.stream(values())
-                .collect(Collectors.toMap(
-                        WeatherState::getId,
-                        Function.identity()));
+        public void setValue(Float newValue) {
+            if (value > 0 && value != null) {
+                this.value = newValue;
+            }
 
-        public static WeatherState fromId(int id) {
-            return BY_ID.get(id);
         }
+
     }
 
     // algne state = kõik NULL, seda hakkab updateState muutma, state peab jääma
@@ -70,9 +69,10 @@ public class WeatherStation {
 
         // peab ignoreerima infot, mis minu weatherStatedele ei vasta
         // kui sisestatav value on null või 0, siis olemasolevad valued ei muutu
+        // kuidas CSV info convertida loetavaks?
 
         // vastuvõetud csv salvestub faili? et ära ei kaoks?
-        PrintWriter writer = new PrintWriter(new FileWriter("weatherdata.csv", true)); // true is for append mode
+        PrintWriter writer = new PrintWriter(new FileWriter("weatherdata.csv", false)); // ei appendi, kirjutab üle
         for (Map.Entry<String, Double> entry : defaultWeatherStates.entrySet()) {
             writer.println(entry.getKey() + "," + entry.getValue());
         }
