@@ -46,7 +46,7 @@ public class WeatherStation {
             String valueString = splitMessage[1].trim();
             Float value = null;
 
-            if (!valueString.equalsIgnoreCase("NULL")) {
+            if (!valueString.equalsIgnoreCase("NULL")) { // kontrollib, et CSV-s poleks "NULL"
                 value = Float.parseFloat(valueString);
             }
 
