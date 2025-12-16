@@ -43,7 +43,12 @@ public class WeatherStation {
             String[] splitMessage = lines.split(",");
 
             int id = Integer.parseInt(splitMessage[0].trim());
-            Float value = Float.parseFloat(splitMessage[1].trim());
+            String valueString = splitMessage[1].trim();
+            Float value = null;
+
+            if (!valueString.equalsIgnoreCase("NULL")) {
+                value = Float.parseFloat(valueString);
+            }
 
             if (connectIDToWeather.containsKey(id)) {
                 String weatherName = connectIDToWeather.get(id);
