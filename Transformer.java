@@ -2,7 +2,7 @@ package sprint;
 
 public class Transformer {
 
-    public int[] transform(int[] input) {
+    public static int[] transform(int[] input) {
 
         if (input == null) {
             return input;
