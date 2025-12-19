@@ -1,23 +1,32 @@
 package sprint;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Transformer {
 
-    public ArrayList<Integer> transform(ArrayList<Integer> input) {
+    public int[] transform(int[] input) {
 
-        int length = input.size();
-
-        ArrayList<Integer> tranformedInput = new ArrayList<Integer>();
-
-        for (int i = 0; i < length; i++) {
-            if (tranformedInput.get(i) == tranformedInput.get(i + 1)
-                    || tranformedInput.get(i) == tranformedInput.get(i - 1)) {
-                tranformedInput.remove(i);
-            }
+        if (input == null) {
+            return input;
         }
 
-        return tranformedInput;
-    }
+        // remove duplicates
+        boolean indexExists = true;
 
+        int length = input.length;
+
+        int[] tempArray = new int[length];
+
+        for (int i = 0, uniqueCount = 0; i < length; i++) { // kopeerib input array
+
+            if (i == uniqueCount) {
+                if (indexExists) {
+                    tempArray[i] = tempArray[uniqueCount++];
+                }
+            }
+            int[] duplicateArray = new int[uniqueCount];
+        }
+
+        return result;
+    }
 }
