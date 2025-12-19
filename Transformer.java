@@ -1,7 +1,5 @@
 package sprint;
 
-import java.util.Arrays;
-
 public class Transformer {
 
     public int[] transform(int[] input) {
@@ -10,12 +8,12 @@ public class Transformer {
             return input;
         }
 
-        // remove duplicates
-
         int length = input.length;
         int uniqueCount = 0;
 
         int[] tempArray = new int[length];
+
+        // remove duplicates
 
         for (int i = 0; i < length; i++) { // kopeerib input array
 
@@ -38,6 +36,29 @@ public class Transformer {
             duplicateArray[i] = tempArray[i];
 
         }
-        return duplicateArray;
+
+        // sort descending
+
+        int[] descendingArray = new int[duplicateArray.length];
+
+        for (int i = 0; i < duplicateArray.length; i++) { // läheb läbi array ja kopeerib inputi uude arraysse
+            descendingArray[i] = duplicateArray[i];
+        }
+
+        for (int i = 0; i < length - 1; i++) { // bubble sort - loendab, mitu korda läbib
+            for (int j = 0; j < length - i - 1; j++) { // võrdleb kõrvuti elemente
+                if (descendingArray[j] > descendingArray[j + 1]) { // võrdleb praegust ja järgmist elementi
+
+                    int temp = descendingArray[j]; // vahetab õigesse järjekorda
+                    descendingArray[j] = descendingArray[j + 1];
+                    descendingArray[j + 1] = temp;
+
+                }
+
+            }
+
+        }
+        // Replace every third element with the sum of the two preceding elements
+
     }
 }
