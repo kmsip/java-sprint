@@ -4,9 +4,9 @@ import java.util.ArrayList;
 
 public class Transformer {
 
-    public ArrayList<Integer> transform(int[] input) {
+    public ArrayList<Integer> transform(ArrayList<Integer> input) {
 
-        int length = input.length;
+        int length = input.size();
 
         ArrayList<Integer> tranformedInput = new ArrayList<Integer>();
 
