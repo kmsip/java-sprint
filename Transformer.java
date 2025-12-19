@@ -11,22 +11,33 @@ public class Transformer {
         }
 
         // remove duplicates
-        boolean indexExists = true;
 
         int length = input.length;
+        int uniqueCount = 0;
 
         int[] tempArray = new int[length];
 
-        for (int i = 0, uniqueCount = 0; i < length; i++) { // kopeerib input array
+        for (int i = 0; i < length; i++) { // kopeerib input array
 
-            if (i == uniqueCount) {
-                if (indexExists) {
-                    tempArray[i] = tempArray[uniqueCount++];
+            boolean indexExists = false;
+
+            for (int j = 0; j < uniqueCount; j++) {
+                if (tempArray[j] == input[i]) {
+                    indexExists = true;
+                    break;
                 }
             }
-            int[] duplicateArray = new int[uniqueCount];
-        }
 
-        return result;
+            if (!indexExists) {
+                tempArray[uniqueCount] = input[i];
+                uniqueCount++;
+            }
+        }
+        int[] duplicateArray = new int[uniqueCount];
+        for (int i = 0; i < uniqueCount; i++) {
+            duplicateArray[i] = tempArray[i];
+
+        }
+        return duplicateArray;
     }
 }
