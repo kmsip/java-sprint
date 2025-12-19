@@ -47,7 +47,7 @@ public class Transformer {
 
         for (int i = 0; i < duplicateArray.length - 1; i++) { // bubble sort - loendab, mitu korda läbib
             for (int j = 0; j < duplicateArray.length - i - 1; j++) { // võrdleb kõrvuti elemente
-                if (descendingArray[j] > descendingArray[j + 1]) { // võrdleb praegust ja järgmist elementi
+                if (descendingArray[j] < descendingArray[j + 1]) { // võrdleb praegust ja järgmist elementi
 
                     int temp = descendingArray[j]; // vahetab õigesse järjekorda
                     descendingArray[j] = descendingArray[j + 1];
@@ -65,7 +65,10 @@ public class Transformer {
             if (i >= 2 && (i + 1) % 3 == 0) {
                 replaceThird[i] = descendingArray[i - 1] + descendingArray[i - 2];
 
+            } else {
+                replaceThird[i] = descendingArray[i];
             }
+
         }
 
         // return reversed array
@@ -73,8 +76,8 @@ public class Transformer {
         int[] result = new int[replaceThird.length];
 
         for (int i = 0; i < replaceThird.length; i++) {
-            result[0] = result[replaceThird.length];
-            result[1] = result[replaceThird.length - 1];
+            result[i] = replaceThird[replaceThird.length - 1 - i];
+
         }
 
         return result;
